@@ -133,6 +133,8 @@ static const char *mutecmd[]       = { "pactl", "set-sink-mute", "@DEFAULT_SINK@
 static const char *playpausecmd[]  = { "playerctl", "play-pause", NULL };
 static const char *nextcmd[]       = { "playerctl", "next", NULL };
 static const char *prevcmd[]       = { "playerctl", "previous", NULL };
+/* every Unreal game's main process is called GameThread, for one that hangs or keeps the keyboard */
+static const char *killgamecmd[]   = { "pkill", "-9", "-x", "GameThread", NULL };
 
 #include <X11/XF86keysym.h>
 #include "exitdwm.c"
@@ -156,6 +158,7 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_o,                     setcfact,       {.f =  0.00} },
 	{ Mod1Mask,                     XK_Tab,                   previewallwin,  {0} },
 	{ MODKEY,                       XK_q,                     killclient,     {0} },
+	{ MODKEY|ShiftMask,             XK_q,                     spawn,          {.v = killgamecmd} },
 	{ MODKEY,                       XK_t,                     setlayout,      {.v = &layouts[0]} },
 	{ MODKEY,                       XK_n,                     setlayout,      {.v = &layouts[1]} },
 	{ MODKEY,                       XK_m,                     setlayout,      {.v = &layouts[2]} },
